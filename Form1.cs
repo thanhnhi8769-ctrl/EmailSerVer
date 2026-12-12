@@ -176,16 +176,19 @@ public partial class Form1 : Form
 
         if (string.IsNullOrWhiteSpace(user))
         {
+            SetStatus("THIẾU THÔNG TIN", Err);
             MessageBox.Show("Vui lòng nhập Gmail gửi!", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
         if (string.IsNullOrWhiteSpace(pass))
         {
+            SetStatus("THIẾU THÔNG TIN", Err);
             MessageBox.Show("Vui lòng nhập App password!", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
         if (string.IsNullOrWhiteSpace(to))
         {
+            SetStatus("THIẾU THÔNG TIN", Err);
             MessageBox.Show("Vui lòng nhập email người nhận!", "Thiếu thông tin", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -195,6 +198,7 @@ public partial class Form1 : Form
         }
         catch (FormatException)
         {
+            SetStatus("SAI ĐỊNH DẠNG", Err);
             MessageBox.Show("Gmail gửi không hợp lệ!", "Sai định dạng", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -204,6 +208,7 @@ public partial class Form1 : Form
         }
         catch (FormatException)
         {
+            SetStatus("SAI ĐỊNH DẠNG", Err);
             MessageBox.Show("Email người nhận không hợp lệ!", "Sai định dạng", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -239,7 +244,10 @@ public partial class Form1 : Form
         catch (Exception ex)
         {
             SetStatus("GỬI THẤT BẠI", Err);
-            MessageBox.Show(ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            string detail = ex.Message;
+            for (var inner = ex.InnerException; inner != null; inner = inner.InnerException)
+                detail += "\n- " + inner.Message;
+            MessageBox.Show(detail, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
         finally
         {
