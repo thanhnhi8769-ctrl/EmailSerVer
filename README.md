@@ -90,7 +90,37 @@ Thư nhận được có tiếng Việt hiển thị đúng và kèm tệp đín
 | TC3.9 | Sai App password | Báo lỗi gửi thất bại, thanh trạng thái đỏ |
 | TC3.10 | Không có kết nối mạng | Báo lỗi gửi thất bại ("No such host is known.") |
 
-Kết quả: **10/10 test case đạt**. Ảnh minh họa các trường hợp lỗi:
+Kết quả: **10/10 test case đạt**.
+
+### Các trường hợp gửi thành công (TC3.1 - TC3.4)
+
+<table>
+  <tr>
+    <th>Test case</th><th>Gửi thành công</th><th>Thư nhận được</th>
+  </tr>
+  <tr>
+    <td align="center"><b>TC3.1</b><br>Đính kèm <code>.docx</code></td>
+    <td align="center"><img src="images/gui-thanh-cong.png" width="300"></td>
+    <td align="center"><img src="images/thu-nhan-duoc.png" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>TC3.2</b><br>Đính kèm ảnh <code>.png</code></td>
+    <td align="center"><img src="images/tc3-2-gui.png" width="300"></td>
+    <td align="center"><img src="images/tc3-2-thu.png" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>TC3.3</b><br>Đính kèm <code>.pdf</code></td>
+    <td align="center"><img src="images/tc3-3-gui.png" width="300"></td>
+    <td align="center"><img src="images/tc3-3-thu.png" width="420"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>TC3.4</b><br>Tên tệp tiếng Việt</td>
+    <td align="center"><img src="images/tc3-4-gui.png" width="300"></td>
+    <td align="center"><img src="images/tc3-4-thu.png" width="420"></td>
+  </tr>
+</table>
+
+### Các trường hợp lỗi (TC3.5 - TC3.10)
 
 <table>
   <tr>
